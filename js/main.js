@@ -395,6 +395,41 @@
   }
 
   /* ------------------------------------------------------------------------
+     Portal Client Comment Composer (Local Preview State)
+     ------------------------------------------------------------------------ */
+  function initPortalComments() {
+    const form = document.getElementById('comment-form');
+    const input = document.getElementById('comment-input');
+    const feed = document.getElementById('comment-feed');
+    if (!form || !input || !feed) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      const bubble = document.createElement('div');
+      bubble.className = 'comment-bubble';
+
+      const author = document.createElement('strong');
+      author.textContent = 'You';
+      const body = document.createTextNode(text);
+      const time = document.createElement('span');
+      time.style.cssText = 'display:block;font-size:0.7rem;color:var(--color-text-muted);margin-top:2px;';
+      time.textContent = 'Just now · local preview';
+
+      bubble.appendChild(author);
+      bubble.appendChild(body);
+      bubble.appendChild(time);
+      feed.appendChild(bubble);
+      feed.scrollTop = feed.scrollHeight;
+
+      input.value = '';
+      showToast('Reply added to the portal preview.');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Scroll Reveal Animations (respecting prefers-reduced-motion)
      ------------------------------------------------------------------------ */
   function initReveals() {
@@ -429,6 +464,7 @@
     initMobileNav();
     initTabs();
     initPortalApproval();
+    initPortalComments();
     initProposalCalculator();
     initPricingToggle();
     initAccordion();
