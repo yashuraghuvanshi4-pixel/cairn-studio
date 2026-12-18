@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temp
+*.log
+tmp/
+.cache/
+
+# Node / tooling (if added later)
+node_modules/
+dist/
