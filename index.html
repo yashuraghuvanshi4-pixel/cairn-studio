@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cairn — Calm Client Portals, Proposals &amp; Invoicing for Studios</title>
+  <meta name="description" content="Cairn is a modern editorial SaaS landing page, interactive design system, and UX case study built for independent design studios. Crafted with semantic HTML, fluid CSS tokens, and WCAG 2.2 AA accessibility.">
+  <meta property="og:title" content="Cairn — Calm Client Portals for Independent Studios">
+  <meta property="og:description" content="Run proposals, milestone approvals, and invoices in one quiet workspace. Includes a live design system and UX case study.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('cairn-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html" aria-label="Cairn Home">
+        <img class="brand__mark" src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Cairn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#features">Product</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="design-system.html">Design System</a>
+        <a class="nav-link" href="case-study.html">Case Study</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" data-open-modal="Studio">Start free</button>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <a class="nav-link" href="#features">Product</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+    <a class="nav-link" href="design-system.html">Design System</a>
+    <a class="nav-link" href="case-study.html">Case Study</a>
+    <div class="mobile-nav__cta">
+      <button type="button" class="btn btn--primary btn--lg btn--block" data-open-modal="Studio">Start 14-day free trial</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <span class="badge badge--brand">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Client Portals 2.0 &middot; Live Preview
+        </span>
+
+        <h1 class="hero__title">Run every client project with <em>quiet clarity.</em></h1>
+
+        <p class="hero__subtitle">
+          Proposals, milestone approvals, invoices, and shared design reviews in one calm workspace built for independent web designers and creative studios.
+        </p>
+
+        <div class="hero__cta">
+          <button type="button" class="btn btn--primary btn--lg" data-open-modal="Studio">
+            Start 14-day free trial
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </button>
+          <a class="btn btn--secondary btn--lg" href="design-system.html">Explore Design System</a>
+        </div>
+
+        <div class="hero__meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            No credit card required
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            WCAG 2.2 AA verified
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            Built with zero frameworks
+          </span>
+        </div>
+
+        <!-- Interactive Browser Mockup -->
+        <div class="mockup-wrapper reveal is-visible">
+          <div class="mockup-frame">
+            <div class="mockup-chrome">
+              <div class="mockup-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+
+              <div class="tabs" role="tablist" aria-label="Product preview views">
+                <button type="button" class="tab-btn" role="tab" id="tab-portal" aria-selected="true" aria-controls="panel-portal">Client Portal</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-proposal" aria-selected="false" aria-controls="panel-proposal" tabindex="-1">Proposal</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-invoice" aria-selected="false" aria-controls="panel-invoice" tabindex="-1">Invoice</button>
+              </div>
+
+              <div class="mockup-url" id="mockup-url">app.cairn.studio/northstar</div>
+            </div>
+
+            <div class="mockup-body">
+              <!-- Tab Panel 1: Client Portal -->
+              <div class="tab-panel" role="tabpanel" id="panel-portal" aria-labelledby="tab-portal">
+                <div class="portal-grid">
+                  <div>
+                    <div class="portal-head">
+                      <div>
+                        <h3>Northstar Coffee — Brand &amp; Web</h3>
+                        <p>Phase 2 of 3 &middot; Updated 18 min ago</p>
+                      </div>
+                      <span class="badge badge--success" id="portal-status-badge">2 of 3 approved</span>
+                    </div>
+
+                    <div class="progress-block">
+                      <div class="progress-meta">
+                        <span>Milestone completion</span>
+                        <span class="font-mono" id="portal-progress-text">67%</span>
+                      </div>
+                      <div class="progress-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" id="portal-progress-bar">
+                        <div class="progress-fill" id="portal-progress-fill" style="width: 67%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="deliverable-list">
+                      <div class="deliverable-item">
+                        <div class="deliverable-info">
+                          <strong>Brand Typography &amp; Color System</strong>
+                          <span>Figma library &middot; Approved by Maya Chen</span>
+                        </div>
+                        <span class="badge badge--success">Approved</span>
+                      </div>
+
+                      <div class="deliverable-item">
+                        <div class="deliverable-info">
+                          <strong>Responsive Homepage Prototype</strong>
+                          <span>Desktop &amp; mobile &middot; Approved by Maya Chen</span>
+                        </div>
+                        <span class="badge badge--success">Approved</span>
+                      </div>
+
+                      <div class="deliverable-item">
+                        <div class="deliverable-info">
+                          <strong>Checkout Flow &amp; Cart Drawer</strong>
+                          <span>Interactive preview &middot; Waiting for sign-off</span>
+                        </div>
+                        <div class="deliverable-actions">
+                          <span class="badge badge--warning" id="checkout-badge">In Review</span>
+                          <button type="button" class="btn btn--primary btn--sm" id="approve-deliverable-btn">Approve</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <aside class="portal-side">
+                    <div class="mini-panel">
+                      <h4>Latest Studio Note</h4>
+                      <p class="studio-note">
+                        &ldquo;We tightened the mobile checkout to 3 clear steps and raised button contrast above 7:1. Tap Approve once you&rsquo;ve tested the flow.&rdquo;
+                      </p>
+                      <div class="note-author">
+                        <span class="avatar-pill" aria-hidden="true">AK</span>
+                        <span>Arjun Kapoor &middot; Lead Designer</span>
+                      </div>
+                    </div>
+
+                    <div class="mini-kpi">
+                      <div class="mini-kpi__box">
+                        <span class="mini-kpi__label">Next Invoice</span>
+                        <span class="mini-kpi__value">$2,800</span>
+                      </div>
+                      <div class="mini-kpi__box">
+                        <span class="mini-kpi__label">Launch Target</span>
+                        <span class="mini-kpi__value">Jan 14</span>
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
+              <!-- Tab Panel 2: Interactive Proposal -->
+              <div class="tab-panel" role="tabpanel" id="panel-proposal" aria-labelledby="tab-proposal" hidden>
+                <div class="proposal-grid">
+                  <div>
+                    <div class="portal-head" style="margin-bottom: 0.5rem;">
+                      <div>
+                        <h3>Interactive Scope Proposal</h3>
+                        <p>Toggle optional add-ons to recalculate the estimate live.</p>
+                      </div>
+                    </div>
+
+                    <div class="scope-list">
+                      <label class="scope-item">
+                        <span class="scope-item__left">
+                          <input type="checkbox" checked disabled>
+                          <span>
+                            <strong>Core Marketing Website (5 pages)</strong>
+                            <span>Included &middot; Responsive desktop, tablet &amp; mobile</span>
+                          </span>
+                        </span>
+                        <span class="scope-price">$4,200</span>
+                      </label>
+
+                      <label class="scope-item">
+                        <span class="scope-item__left">
+                          <input type="checkbox" class="scope-addon" data-price="1400" checked>
+                          <span>
+                            <strong>Figma Design System &amp; Tokens</strong>
+                            <span>Color, typography, spacing &amp; interactive components</span>
+                          </span>
+                        </span>
+                        <span class="scope-price">+$1,400</span>
+                      </label>
+
+                      <label class="scope-item">
+                        <span class="scope-item__left">
+                          <input type="checkbox" class="scope-addon" data-price="850">
+                          <span>
+                            <strong>WCAG 2.2 AA Accessibility Audit</strong>
+                            <span>Keyboard nav, contrast remediation &amp; screen reader check</span>
+                          </span>
+                        </span>
+                        <span class="scope-price">+$850</span>
+                      </label>
+
+                      <label class="scope-item">
+                        <span class="scope-item__left">
+                          <input type="checkbox" class="scope-addon" data-price="650">
+                          <span>
+                            <strong>Custom Motion &amp; Micro-interactions</strong>
+                            <span>Scroll choreography &amp; reduced-motion fallbacks</span>
+                          </span>
+                        </span>
+                        <span class="scope-price">+$650</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="proposal-summary">
+                    <span class="badge badge--neutral" style="margin-bottom: 1rem;">Valid until Jan 05</span>
+                    <div class="summary-row">
+                      <span>Core scope</span>
+                      <span class="font-mono">$4,200</span>
+                    </div>
+                    <div class="summary-row">
+                      <span>Selected add-ons</span>
+                      <span class="font-mono" id="proposal-addons">$1,400</span>
+                    </div>
+                    <div class="summary-row">
+                      <span>Deposit (50%)</span>
+                      <span class="font-mono" id="proposal-deposit">$2,800</span>
+                    </div>
+                    <div class="summary-total">
+                      <span>Estimated Total</span>
+                      <strong id="proposal-total">$5,600</strong>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--block" style="margin-top: 1.25rem;" data-open-modal="Proposal Demo">Accept &amp; sign proposal</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab Panel 3: Invoice -->
+              <div class="tab-panel" role="tabpanel" id="panel-invoice" aria-labelledby="tab-invoice" hidden>
+                <div class="invoice-card">
+                  <div class="invoice-top">
+                    <div>
+                      <span class="font-mono" style="font-size: 0.78rem; color: var(--color-text-muted);">#INV-0482</span>
+                      <h3 style="font-size: 1.25rem; margin-top: 2px;">Milestone 2 — Design &amp; Prototype</h3>
+                      <p style="font-size: 0.85rem; color: var(--color-text-muted);">Billed to Northstar Coffee Co. &middot; Due Dec 28, 2026</p>
+                    </div>
+                    <span class="badge badge--success">Paid in full</span>
+                  </div>
+
+                  <table class="invoice-table">
+                    <thead>
+                      <tr>
+                        <th>Deliverable</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Homepage &amp; Landing UI (Responsive)</td>
+                        <td class="font-mono">1</td>
+                        <td class="font-mono">$1,600.00</td>
+                      </tr>
+                      <tr>
+                        <td>Checkout Flow &amp; Cart Drawer</td>
+                        <td class="font-mono">1</td>
+                        <td class="font-mono">$800.00</td>
+                      </tr>
+                      <tr>
+                        <td>Tokenized CSS &amp; Component Handoff</td>
+                        <td class="font-mono">1</td>
+                        <td class="font-mono">$400.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="invoice-foot">
+                    <span style="font-size: 0.82rem; color: var(--color-text-muted);">Paid via bank transfer &middot; Automated receipt sent</span>
+                    <div class="invoice-total">$2,800.00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Studios Strip -->
+    <section class="logos-strip" aria-label="Studios using Cairn">
+      <div class="container">
+        <p class="logos-strip__label">Designed around workflows of independent creative studios</p>
+        <div class="logos-row">
+          <span class="logo-wordmark">KOMA</span>
+          <span class="logo-wordmark logo-wordmark--serif">Atelier Nord</span>
+          <span class="logo-wordmark logo-wordmark--mono">FIELDWORK</span>
+          <span class="logo-wordmark">Meridian</span>
+          <span class="logo-wordmark logo-wordmark--serif">Harbor &amp; Co.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">01 &middot; Product Craft</span>
+          <h2 class="section-heading">Everything after the kickoff call, <em>minus the chaos.</em></h2>
+          <p class="section-lead">
+            Replace scattered email threads, PDF proposals, and awkward payment chases with a single calm portal your clients actually enjoy opening.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide reveal">
+            <div>
+              <h3>Zero-friction milestone approvals</h3>
+              <p>Share clickable prototypes, design updates, and final handoff links behind one clean URL. Clients sign off in one click with timestamped approval logs.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="timeline-steps">
+                <div class="timeline-step">
+                  <span class="timeline-step__left"><span class="timeline-dot timeline-dot--brand"></span><strong>Discovery &amp; Wireframes</strong></span>
+                  <span class="badge badge--success">Signed &middot; Dec 04</span>
+                </div>
+                <div class="timeline-step">
+                  <span class="timeline-step__left"><span class="timeline-dot timeline-dot--brand"></span><strong>Visual Direction &amp; Tokens</strong></span>
+                  <span class="badge badge--success">Signed &middot; Dec 11</span>
+                </div>
+                <div class="timeline-step">
+                  <span class="timeline-step__left"><span class="timeline-dot timeline-dot--accent"></span><strong>Interactive Responsive Build</strong></span>
+                  <span class="badge badge--warning">Ready for review</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--narrow reveal">
+            <div>
+              <h3>Proposals that adapt</h3>
+              <p>Let clients select optional add-ons with automatic deposit calculations — no more back-and-forth PDF revisions.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="summary-row">
+                <span>Brand Strategy</span>
+                <span class="font-mono">$1,800</span>
+              </div>
+              <div class="summary-row">
+                <span>Design System</span>
+                <span class="font-mono">$1,400</span>
+              </div>
+              <div class="summary-total" style="margin-top: 0.5rem; padding-top: 0.75rem;">
+                <span>Live Total</span>
+                <strong style="font-size: 1.4rem;">$3,200</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--narrow reveal">
+            <div>
+              <h3>Calm invoice reminders</h3>
+              <p>Polite, scheduled nudges keep cash flow steady without making client relationships feel transactional.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="timeline-steps">
+                <div class="timeline-step">
+                  <span class="timeline-step__left"><span class="timeline-dot timeline-dot--brand"></span><span>Day 0 &middot; Sent cleanly</span></span>
+                  <span class="font-mono" style="font-size: 0.75rem; color: var(--color-text-muted);">Email</span>
+                </div>
+                <div class="timeline-step">
+                  <span class="timeline-step__left"><span class="timeline-dot timeline-dot--accent"></span><span>Day 5 &middot; Gentle nudge</span></span>
+                  <span class="font-mono" style="font-size: 0.75rem; color: var(--color-text-muted);">Scheduled</span>
+                </div>
+                <div class="timeline-step">
+                  <span class="timeline-step__left"><span class="timeline-dot"></span><span>Paid &middot; Receipt issued</span></span>
+                  <span class="font-mono" style="font-size: 0.75rem; color: var(--color-text-muted);">Auto</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--wide reveal">
+            <div>
+              <h3>Engineered for accessibility &amp; speed</h3>
+              <p>This showcase site ships zero heavy JS frameworks. Every color pairing, interactive focus ring, and responsive breakpoint is built and audited to WCAG 2.2 AA standards.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="metrics-grid">
+                <div class="metric-tile">
+                  <strong>AA+</strong>
+                  <span>WCAG Contrast</span>
+                </div>
+                <div class="metric-tile">
+                  <strong>2</strong>
+                  <span>Themes (L/D)</span>
+                </div>
+                <div class="metric-tile">
+                  <strong>0</strong>
+                  <span>Runtime Deps</span>
+                </div>
+                <div class="metric-tile">
+                  <strong>375px</strong>
+                  <span>Min Breakpoint</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">02 &middot; Workflow</span>
+          <h2 class="section-heading">From kickoff to final invoice in <em>three quiet steps.</em></h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-num">01</div>
+            <h3>Draft a scoped proposal</h3>
+            <p>Start from reusable templates with clear deliverables, timelines, and optional add-ons clients can customize before signing.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">02</div>
+            <h3>Share one branded link</h3>
+            <p>Your client gets a clean, password-free portal showing live progress, studio notes, and every file in chronological order.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">03</div>
+            <h3>Approve &amp; get paid on time</h3>
+            <p>Each milestone approval automatically unlocks the next invoice with polite reminders and instant downloadable receipts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">03 &middot; Pricing</span>
+          <h2 class="section-heading">Simple plans that scale <em>with your studio.</em></h2>
+          <p class="section-lead">Start free for 14 days. Switch plans or cancel anytime with zero hidden transaction surcharges.</p>
+        </div>
+
+        <div class="pricing-controls reveal">
+          <div class="segmented" role="group" aria-label="Billing interval">
+            <button type="button" class="segmented__btn" data-billing="monthly" aria-pressed="false">Monthly</button>
+            <button type="button" class="segmented__btn" data-billing="annual" aria-pressed="true">
+              Annual
+              <span class="badge badge--accent">Save 20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card reveal">
+            <h3>Solo</h3>
+            <p class="pricing-card__desc">For independent designers and freelance developers.</p>
+            <div class="pricing-amount">
+              <span class="pricing-amount__value" data-monthly="18" data-annual="14">$14</span>
+              <span class="pricing-amount__period">/ month</span>
+            </div>
+            <p class="pricing-note" data-billing-note>Billed annually ($168/year)</p>
+            <ul class="pricing-features">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Up to 5 active client portals</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Interactive proposals &amp; e-signatures</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Branded PDF invoices &amp; receipts</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Email support</li>
+            </ul>
+            <button type="button" class="btn btn--secondary btn--block" data-open-modal="Solo">Start with Solo</button>
+          </article>
+
+          <article class="pricing-card pricing-card--featured reveal">
+            <span class="badge badge--brand pricing-card__badge">Most Popular</span>
+            <h3>Studio</h3>
+            <p class="pricing-card__desc">For growing design studios managing multiple retainers.</p>
+            <div class="pricing-amount">
+              <span class="pricing-amount__value" data-monthly="42" data-annual="34">$34</span>
+              <span class="pricing-amount__period">/ month</span>
+            </div>
+            <p class="pricing-note" data-billing-note>Billed annually ($408/year)</p>
+            <ul class="pricing-features">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Unlimited client portals &amp; proposals</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Custom domain (portal.yourstudio.com)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Automated invoice reminders</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Up to 5 team collaborators</li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--block" data-open-modal="Studio">Start with Studio</button>
+          </article>
+
+          <article class="pricing-card reveal">
+            <h3>Agency</h3>
+            <p class="pricing-card__desc">For multi-disciplinary teams with custom approval flows.</p>
+            <div class="pricing-amount">
+              <span class="pricing-amount__value" data-monthly="89" data-annual="71">$71</span>
+              <span class="pricing-amount__period">/ month</span>
+            </div>
+            <p class="pricing-note" data-billing-note>Billed annually ($852/year)</p>
+            <ul class="pricing-features">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Everything in Studio</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Unlimited seats &amp; role permissions</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Multi-currency invoicing &amp; tax rules</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Priority Slack &amp; onboarding support</li>
+            </ul>
+            <button type="button" class="btn btn--secondary btn--block" data-open-modal="Agency">Start with Agency</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">04 &middot; Sample Voices</span>
+          <h2 class="section-heading">Built to earn trust from <em>first click.</em></h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <figure class="quote-card reveal">
+            <blockquote>
+              &ldquo;Our clients stopped asking &lsquo;where is the latest Figma link?&rsquo; on day one. Everything feels calm, structured, and unmistakably ours.&rdquo;
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="avatar-pill" aria-hidden="true">NP</span>
+              <div>
+                <strong>Naina Patel</strong>
+                <span>Creative Director, Atelier Nord (Sample Persona)</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-card reveal">
+            <blockquote>
+              &ldquo;Proposals with live add-ons lifted our average project scope without a single awkward negotiation call. It looks like software made by designers.&rdquo;
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="avatar-pill avatar-pill--accent" aria-hidden="true">DL</span>
+              <div>
+                <strong>Daniel Lindholm</strong>
+                <span>Founder, Fieldwork Digital (Sample Persona)</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">05 &middot; Questions</span>
+          <h2 class="section-heading">Frequently asked <em>questions.</em></h2>
+        </div>
+
+        <div class="accordion reveal">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="faq-1" id="faq-trigger-1">
+              <span>What makes this project stand out in a web design portfolio?</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="faq-1" role="region" aria-labelledby="faq-trigger-1">
+              <div class="accordion-panel__inner">
+                <p class="accordion-content">
+                  Instead of stopping at static screens, Cairn ships three connected artifacts hiring managers look for: a conversion-focused responsive landing page, a living interactive Design System with a real WCAG contrast checker, and a documented UX Case Study explaining every visual and engineering decision.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-trigger-2">
+              <span>Do clients need to create an account to view their portal?</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="faq-2" role="region" aria-labelledby="faq-trigger-2">
+              <div class="accordion-panel__inner">
+                <p class="accordion-content">
+                  No. Every client portal uses a secure shareable link so stakeholders can review milestones, leave feedback, and sign proposals without remembering another password.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-trigger-3">
+              <span>How is accessibility handled across light and dark modes?</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="faq-3" role="region" aria-labelledby="faq-trigger-3">
+              <div class="accordion-panel__inner">
+                <p class="accordion-content">
+                  Every semantic token in both themes is checked against the W3C relative luminance contrast formula to meet or exceed WCAG 2.2 AA (4.5:1 for normal text). It also supports skip links, keyboard tab/arrow navigation, visible focus rings, ARIA states, and prefers-reduced-motion.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-trigger-4">
+              <span>Which technologies power Cairn?</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="faq-4" role="region" aria-labelledby="faq-trigger-4">
+              <div class="accordion-panel__inner">
+                <p class="accordion-content">
+                  Pure semantic HTML5, modular CSS3 custom properties with fluid clamp() typography and CSS Grid, and dependency-free Vanilla ES6+ JavaScript. Zero build steps required — ready to deploy straight to GitHub Pages.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-trigger-5">
+              <span>Is Cairn a real commercial product?</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="faq-5" role="region" aria-labelledby="faq-trigger-5">
+              <div class="accordion-panel__inner">
+                <p class="accordion-content">
+                  Cairn is a self-initiated fictional SaaS product concept and portfolio showcase designed to demonstrate end-to-end web design, design systems architecture, accessibility, and clean frontend execution.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <svg class="cta-banner__bg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="150" cy="360" r="240" fill="none" stroke="#FAFAF7" stroke-width="1.2"/>
+            <circle cx="150" cy="360" r="340" fill="none" stroke="#FAFAF7" stroke-width="0.9"/>
+            <circle cx="1060" cy="60" r="220" fill="none" stroke="#FAFAF7" stroke-width="1.2"/>
+            <circle cx="1060" cy="60" r="330" fill="none" stroke="#FAFAF7" stroke-width="0.9"/>
+          </svg>
+          <div class="cta-banner__content">
+            <h2>See how the whole system <em>fits together.</em></h2>
+            <p>Browse copyable design tokens and the live WCAG contrast checker, or read the full UX case study behind every layout decision.</p>
+            <div class="cta-banner__actions">
+              <a class="btn btn--inverse btn--lg" href="design-system.html">Open Design System</a>
+              <a class="btn btn--inverse-outline btn--lg" href="case-study.html">Read Case Study</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="assets/favicon.svg" alt="" width="28" height="28">
+            <span>Cairn</span>
+          </a>
+          <p>A portfolio showcase uniting an editorial SaaS landing page, a living Design System, and a WCAG-audited UX Case Study.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>System</h3>
+          <ul>
+            <li><a href="design-system.html#colors">Color Tokens</a></li>
+            <li><a href="design-system.html#typography">Typography</a></li>
+            <li><a href="design-system.html#contrast">Contrast Checker</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Case Study</h3>
+          <ul>
+            <li><a href="case-study.html#problem">Problem &amp; Goals</a></li>
+            <li><a href="case-study.html#architecture">Architecture</a></li>
+            <li><a href="case-study.html#accessibility">WCAG Audit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Cairn &middot; Fictional SaaS concept designed &amp; built by Yashu Raghuvanshi.</span>
+        <span>MIT License &middot; <a href="https://github.com/yashuraghuvanshi4-pixel/cairn-studio" target="_blank" rel="noopener noreferrer">Source on GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Early Access Modal -->
+  <div class="modal-backdrop" id="trial-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="icon-btn modal__close" data-close-modal aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div id="modal-form-wrap">
+        <h2 class="modal__title" id="modal-title">Start your Cairn workspace</h2>
+        <p class="modal__desc">Interactive portfolio demo — no data leaves your browser.</p>
+        <form class="modal__form" id="trial-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="studio-name">Studio or your name</label>
+            <input class="input" id="studio-name" name="name" type="text" placeholder="e.g. Atelier Nord" required>
+            <span class="field__error" id="name-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="studio-email">Work email</label>
+            <input class="input" id="studio-email" name="email" type="email" placeholder="you@studio.com" required>
+            <span class="field__error" id="email-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="studio-plan">Selected plan</label>
+            <select class="select" id="studio-plan" name="plan">
+              <option value="Solo">Solo — $14/mo (annual)</option>
+              <option value="Studio" selected>Studio — $34/mo (annual)</option>
+              <option value="Agency">Agency — $71/mo (annual)</option>
+              <option value="Proposal Demo">Proposal Demo Preview</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Create demo workspace</button>
+        </form>
+      </div>
+
+      <div class="modal__success" id="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        </div>
+        <h3>Workspace preview ready</h3>
+        <p class="modal__desc" id="modal-success-text" style="margin-bottom: 0.75rem;">Thanks for trying the interactive Cairn demo.</p>
+        <button type="button" class="btn btn--secondary" data-close-modal>Back to page</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
