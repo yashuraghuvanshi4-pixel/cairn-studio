@@ -61,12 +61,13 @@ Generic clones rarely stand out in web design interviews. **Cairn** is designed 
 ## Key Features
 
 - **Interactive Browser Mockup** — Switch between *Client Portal*, *Proposal*, and *Invoice* tabs with full keyboard navigation (`ArrowLeft` / `ArrowRight` / `Home` / `End`).
-- **One-Click Milestone Approval** — Approve the checkout deliverable live to watch the status badge, completion label, and progress bar animate from `67%` to `100%`.
+- **One-Click Milestone Approval & Reply Thread** — Approve the checkout deliverable live to watch the status badge and progress bar animate from `67%` to `100%`, or post a mock client feedback note.
 - **Dynamic Proposal Scope Calculator** — Toggle optional add-ons to recalculate the estimate and 50% deposit in real time.
 - **Monthly / Annual Billing Toggle** — Clean segmented control that updates all pricing tiers and annual summary notes smoothly.
 - **Light & Dark Theme System** — Respects `prefers-color-scheme`, persists selection in `localStorage`, and avoids flash-of-incorrect-theme on load.
 - **Live WCAG Contrast Checker** — Computes exact relative luminance ratios client-side across both themes and reports AA Normal, AA Large, and AAA compliance.
-- **Copyable Design Tokens** — Click any color swatch on the Design System page to copy its CSS variable token with toast feedback.
+- **Design Token Exporter & Scrollspy** — Export the active theme as CSS variables, JSON, or Tailwind config (copy or download), with automatic active sidebar highlighting and copyable HTML component snippets.
+- **Branded 404, SEO & Web Manifest** — Custom `404.html`, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, and `manifest.webmanifest`.
 - **Zero-Dependency Accessibility** — Skip-to-content link, visible `:focus-visible` rings, semantic landmarks, modal focus restoration, form validation, and `prefers-reduced-motion` support.
 
 ---
@@ -103,20 +104,25 @@ Every primary text, button, and status badge pairing is mathematically verified 
 ```text
 cairn-studio/
 ├── index.html                  # SaaS landing page with interactive portal, pricing & FAQ
-├── design-system.html          # Living token explorer, components & WCAG contrast checker
+├── design-system.html          # Living token explorer, exporter, snippets & WCAG checker
 ├── case-study.html             # UX/UI case study, IA diagram & contrast audit table
+├── 404.html                    # Custom branded error page
+├── manifest.webmanifest        # Web app manifest for install/share polish
+├── robots.txt                  # Search crawler rules
+├── sitemap.xml                 # Sitemap pointing to live GitHub Pages routes
 ├── css/
 │   ├── tokens.css              # Light & dark semantic variables (colors, type, space, radii)
 │   ├── base.css                # Reset, skip link, focus rings, fluid typography helpers
 │   ├── components.css          # Header, drawer, buttons, badges, tabs, accordion, modal
 │   └── pages.css               # Page-specific layouts & responsive breakpoints
 ├── js/
-│   ├── main.js                 # Core interactions, accessibility & form validation
-│   └── design-system.js        # Swatch rendering, clipboard copy & W3C contrast math
+│   ├── main.js                 # Core interactions, comments, accessibility & validation
+│   └── design-system.js        # Swatches, token exporter, scrollspy & W3C contrast math
 ├── assets/
 │   └── favicon.svg             # Custom Cairn brand mark
 ├── docs/
 │   └── screenshots/            # Desktop (light/dark), mobile, design system & case study shots
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 └── LICENSE
 ```
