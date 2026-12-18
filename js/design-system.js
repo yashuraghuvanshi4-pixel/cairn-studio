@@ -207,9 +207,119 @@
     });
   }
 
+  function initTokenExporter() {
+    const preview = document.getElementById('export-preview');
+    const formatBtns = document.querySelectorAll('[data-export-format]');
+    const copyBtn = document.getElementById('copy-export-btn');
+    const downloadBtn = document.getElementById('download-export-btn');
+    if (!preview || !formatBtns.length) return;
+
+    let currentFormat = 'css';
+
+    function getTokenMap() {
+      const map = {};
+      TOKENS.forEach((tok) => {
+        map[tok.var] = resolveColorToHex(tok.var);
+      });
+      return map;
+    }
+
+    function formatOutput(fmt) {
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      const tokens = getTokenMap();
+
+      if (fmt === 'json') {
+        const clean = {};
+        Object.entries(tokens).forEach(([k, v]) => {
+          clean[k.replace('--color-', '')] = { value: v, type: 'color' };
+        });
+        return JSON.stringify({ theme, color: clean }, null, 2);
+      }
+
+      if (fmt === 'tailwind') {
+        const lines = Object.entries(tokens).map(
+          ([k]) => `        '${k.replace('--color-', '')}': 'var(${k})',`
+        );
+        return `// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n${lines.join('\n')}\n      }\n    }\n  }\n};`;
+      }
+
+      const selector = theme === 'dark' ? '[data-theme="dark"]' : ':root';
+      const lines = Object.entries(tokens).map(([k, v]) => `  ${k}: ${v};`);
+      return `/* Cairn Design Tokens — ${theme} theme */\n${selector} {\n${lines.join('\n')}\n}`;
+    }
+
+    function render() {
+      preview.textContent = formatOutput(currentFormat);
+    }
+
+    formatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFormat = btn.dataset.exportFormat;
+        formatBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        render();
+      });
+    });
+
+    copyBtn?.addEventListener('click', () => {
+      const text = preview.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          window.CairnToast?.(`Copied ${currentFormat.toUpperCase()} tokens.`);
+        });
+      }
+    });
+
+    downloadBtn?.addEventListener('click', () => {
+      const extMap = { css: 'css', json: 'json', tailwind: 'js' };
+      const fileMap = { css: 'cairn-tokens.css', json: 'cairn-tokens.json', tailwind: 'tailwind.config.js' };
+      const blob = new Blob([preview.textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileMap[currentFormat] || `cairn-tokens.${extMap[currentFormat]}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      window.CairnToast?.(`Downloaded ${a.download}`);
+    });
+
+    document.addEventListener('cairn:themechange', render);
+    render();
+  }
+
+  function initScrollSpy() {
+    const links = Array.from(document.querySelectorAll('.ds-sidebar a[href^="#"]'));
+    const sections = links
+      .map((l) => document.querySelector(l.getAttribute('href')))
+      .filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    const setActive = (id) => {
+      links.forEach((l) => {
+        l.classList.toggle('is-active', l.getAttribute('href') === `#${id}`);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    setActive(sections[0].id);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     renderSwatches();
     initContrastChecker();
+    initTokenExporter();
+    initScrollSpy();
     initLoadingDemo();
   });
 })();

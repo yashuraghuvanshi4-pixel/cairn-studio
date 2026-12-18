@@ -87,6 +87,7 @@
         <span class="ds-sidebar__title">Foundations</span>
         <a href="#colors">Color Tokens</a>
         <a href="#contrast">Contrast Checker</a>
+        <a href="#export">Export Tokens</a>
         <a href="#typography">Typography Scale</a>
         <a href="#spacing">Spacing &amp; Grid</a>
         <a href="#elevation">Elevation &amp; Radii</a>
@@ -132,6 +133,26 @@
                 <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;" id="contrast-badges"></div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- Export Tokens -->
+        <section class="ds-section" id="export">
+          <h2>Export Tokens</h2>
+          <p class="ds-section__desc">Export the active theme&rsquo;s semantic palette directly as CSS custom properties, JSON (Figma/Style Dictionary ready), or a Tailwind CSS color config snippet.</p>
+          <div class="exporter-card">
+            <div class="exporter-bar">
+              <div class="tabs" role="tablist" aria-label="Token export format">
+                <button type="button" class="tab-btn" role="tab" data-export-format="css" aria-selected="true">CSS</button>
+                <button type="button" class="tab-btn" role="tab" data-export-format="json" aria-selected="false">JSON</button>
+                <button type="button" class="tab-btn" role="tab" data-export-format="tailwind" aria-selected="false">Tailwind</button>
+              </div>
+              <div class="exporter-actions">
+                <button type="button" class="btn btn--secondary btn--sm" id="copy-export-btn">Copy</button>
+                <button type="button" class="btn btn--primary btn--sm" id="download-export-btn">Download file</button>
+              </div>
+            </div>
+            <pre class="code-block" id="export-preview"></pre>
           </div>
         </section>
 
