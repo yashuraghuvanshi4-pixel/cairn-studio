@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Case Study — Cairn</title>
+  <meta name="description" content="End-to-end UX/UI case study for Cairn: problem statement, design goals, layout architecture, typography rationale, and verified WCAG 2.2 AA accessibility audit.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('cairn-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html" aria-label="Cairn Home">
+        <img class="brand__mark" src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Cairn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#features">Product</a>
+        <a class="nav-link" href="index.html#pricing">Pricing</a>
+        <a class="nav-link" href="design-system.html">Design System</a>
+        <a class="nav-link" href="case-study.html" aria-current="page">Case Study</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="design-system.html">Design System</a>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="index.html#pricing">Pricing</a>
+    <a class="nav-link" href="design-system.html">Design System</a>
+    <a class="nav-link" href="case-study.html" aria-current="page">Case Study</a>
+  </nav>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container container--narrow">
+        <span class="eyebrow">Portfolio Case Study &middot; Self-Initiated</span>
+        <h1>Designing a calmer workspace for <em>client projects.</em></h1>
+        <p class="page-hero__lead">
+          How I approached branding, responsive layout architecture, design tokens, and WCAG 2.2 AA accessibility for Cairn — a fictional SaaS platform for independent web designers.
+        </p>
+      </div>
+    </section>
+
+    <div class="container container--narrow">
+      <dl class="cs-meta-strip">
+        <div class="cs-meta-item">
+          <dt>Role</dt>
+          <dd>Web &amp; UI/UX Designer, Frontend</dd>
+        </div>
+        <div class="cs-meta-item">
+          <dt>Project Type</dt>
+          <dd>Concept SaaS + Design System</dd>
+        </div>
+        <div class="cs-meta-item">
+          <dt>Stack</dt>
+          <dd>HTML5, CSS Tokens, ES6 JS</dd>
+        </div>
+        <div class="cs-meta-item">
+          <dt>Standard</dt>
+          <dd>WCAG 2.2 AA &middot; Mobile-first</dd>
+        </div>
+      </dl>
+    </div>
+
+    <article class="container container--narrow cs-body">
+      <!-- 01 Problem -->
+      <section class="cs-chapter" id="problem">
+        <span class="eyebrow">01 &middot; Problem &amp; Context</span>
+        <h2>Freelance studios don&rsquo;t need another noisy dashboard.</h2>
+        <p>
+          Most independent designers and small studios juggle four disconnected tools for every project: a PDF proposal sent via email, Figma links buried in chat threads, feedback scattered across screenshots, and a separate invoicing tool that makes payment follow-ups feel awkward.
+        </p>
+        <p>
+          Existing client portal SaaS landing pages often lean on dark neon gradients, cluttered UI screenshots, and vague buzzwords — which alienate design-conscious buyers who judge product quality by its typography and calm clarity.
+        </p>
+        <div class="cs-callout">
+          <p><strong>Design Prompt:</strong> Create a high-converting SaaS web experience that feels editorial, trustworthy, and unmistakably interactive — backed by a real, documented Design System and verified accessibility.</p>
+        </div>
+      </section>
+
+      <!-- 02 Goals -->
+      <section class="cs-chapter" id="goals">
+        <span class="eyebrow">02 &middot; Goals</span>
+        <h2>Three measurable craft priorities.</h2>
+        <div class="cs-goals-grid">
+          <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">Show, don&rsquo;t tell</h3>
+            <p style="font-size: 0.88rem; margin: 0;">Replace static hero mockups with a live interactive browser frame featuring clickable approvals and dynamic proposal math.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">Think in systems</h3>
+            <p style="font-size: 0.88rem; margin: 0;">Centralize colors, spacing, typography, and shadows inside semantic CSS variables powering both themes seamlessly.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">Ship accessible code</h3>
+            <p style="font-size: 0.88rem; margin: 0;">Treat contrast ratios, keyboard tab navigation, focus-visible rings, and reduced motion as non-negotiable defaults.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Architecture -->
+      <section class="cs-chapter" id="architecture">
+        <span class="eyebrow">03 &middot; Information Architecture</span>
+        <h2>Structuring the landing page for conversion flow.</h2>
+        <p>
+          Every section answers the next natural question in a visitor&rsquo;s mind: <em>What is this? Can I see how it works? Is it structured? What does it cost? Can I trust it?</em>
+        </p>
+
+        <div class="wireframe-card">
+          <svg viewBox="0 0 760 220" width="100%" role="img" aria-label="Wireframe progression diagram from low-fidelity layout to modular bento grid to responsive multi-page system">
+            <!-- Box 1: Wireframe -->
+            <rect x="8" y="18" width="218" height="170" rx="12" fill="var(--color-bg)" stroke="var(--color-border-strong)" stroke-width="1.5"/>
+            <text x="24" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-text-muted)">01 · CONVERSION FLOW</text>
+            <rect x="24" y="54" width="186" height="14" rx="4" fill="var(--color-border)"/>
+            <rect x="52" y="78" width="130" height="12" rx="4" fill="var(--color-text-muted)" opacity="0.35"/>
+            <rect x="34" y="96" width="166" height="8" rx="4" fill="var(--color-border)"/>
+            <rect x="24" y="114" width="186" height="58" rx="8" fill="var(--color-brand-soft)" stroke="var(--color-brand-border)" stroke-dasharray="4 3"/>
+            <text x="117" y="147" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--color-brand)">Interactive Preview</text>
+
+            <!-- Arrow -->
+            <path d="M236 103h22m-6-6 6 6-6 6" fill="none" stroke="var(--color-brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Box 2: Bento Grid -->
+            <rect x="270" y="18" width="218" height="170" rx="12" fill="var(--color-bg)" stroke="var(--color-border-strong)" stroke-width="1.5"/>
+            <text x="286" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-text-muted)">02 · 12-COL BENTO GRID</text>
+            <rect x="286" y="56" width="112" height="52" rx="8" fill="var(--color-brand-soft)" stroke="var(--color-brand-border)"/>
+            <text x="342" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-brand)">7 cols</text>
+            <rect x="406" y="56" width="66" height="52" rx="8" fill="var(--color-surface)" stroke="var(--color-border-strong)"/>
+            <text x="439" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-text-muted)">5 cols</text>
+            <rect x="286" y="118" width="66" height="52" rx="8" fill="var(--color-surface)" stroke="var(--color-border-strong)"/>
+            <text x="319" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-text-muted)">5 cols</text>
+            <rect x="360" y="118" width="112" height="52" rx="8" fill="var(--color-accent-soft)" stroke="var(--color-accent)" stroke-opacity="0.45"/>
+            <text x="416" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-accent)">7 cols</text>
+
+            <!-- Arrow -->
+            <path d="M498 103h22m-6-6 6 6-6 6" fill="none" stroke="var(--color-brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Box 3: Responsive -->
+            <rect x="532" y="18" width="220" height="170" rx="12" fill="var(--color-bg)" stroke="var(--color-border-strong)" stroke-width="1.5"/>
+            <text x="548" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-text-muted)">03 · RESPONSIVE SYSTEM</text>
+            <rect x="550" y="60" width="106" height="84" rx="6" fill="var(--color-surface)" stroke="var(--color-border-strong)"/>
+            <text x="603" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-text-secondary)">1440px</text>
+            <rect x="668" y="70" width="66" height="74" rx="6" fill="var(--color-surface)" stroke="var(--color-border-strong)"/>
+            <text x="701" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--color-text-secondary)">768px</text>
+            <rect x="605" y="152" width="128" height="22" rx="5" fill="var(--color-brand-soft)" stroke="var(--color-brand-border)"/>
+            <text x="669" y="167" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--color-brand)">Fluid to 375px mobile</text>
+
+            <text x="380" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--color-text-muted)">
+              Architecture progression: Wireframe hierarchy → Asymmetric bento grid → Fluid responsive layout
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 04 Visual Direction -->
+      <section class="cs-chapter" id="visual-direction">
+        <span class="eyebrow">04 &middot; Visual Direction</span>
+        <h2>Why warm off-white &amp; forest emerald?</h2>
+        <p>
+          SaaS sites overwhelmingly default to stark white or pitch-black paired with electric blue/violet gradients. Choosing a warm paper canvas (<code>#FAFAF7</code>), deep forest emerald (<code>#0F5C4A</code>), and restrained terracotta highlights (<code>#A23F1F</code>) instantly evokes editorial calm and craft — matching the taste of independent studios.
+        </p>
+        <p>
+          Pairing <strong>Plus Jakarta Sans</strong> (crisp geometry for navigation, forms, and dense UI) with italic <strong>Instrument Serif</strong> accents adds human warmth without sacrificing readability. All monetary figures, invoice numbers, and design tokens use <strong>JetBrains Mono</strong> with <code>tabular-nums</code> so columns align precisely.
+        </p>
+      </section>
+
+      <!-- 05 Accessibility Audit -->
+      <section class="cs-chapter" id="accessibility">
+        <span class="eyebrow">05 &middot; Accessibility Audit</span>
+        <h2>Verified WCAG 2.2 AA contrast &amp; keyboard support.</h2>
+        <p>
+          All primary text, muted labels, buttons, and status badges were tested mathematically against their respective surfaces in both themes. You can test additional pairs interactively on the <a href="design-system.html#contrast" style="color: var(--color-brand); text-decoration: underline;">Design System page</a>.
+        </p>
+
+        <div class="audit-table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Token Pair</th>
+                <th>Light Ratio</th>
+                <th>Dark Ratio</th>
+                <th>WCAG Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Primary Text / Background</td>
+                <td class="font-mono"><span class="color-chip" style="background:#141615;"></span>17.38:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#F2F3EE;"></span>17.04:1</td>
+                <td><span class="badge badge--success">AAA</span></td>
+              </tr>
+              <tr>
+                <td>Secondary Text / Surface</td>
+                <td class="font-mono"><span class="color-chip" style="background:#4D5450;"></span>7.78:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#B4BDB8;"></span>8.71:1</td>
+                <td><span class="badge badge--success">AAA</span></td>
+              </tr>
+              <tr>
+                <td>Muted Text / Background</td>
+                <td class="font-mono"><span class="color-chip" style="background:#5F6762;"></span>5.57:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#939E98;"></span>6.87:1</td>
+                <td><span class="badge badge--success">AA</span></td>
+              </tr>
+              <tr>
+                <td>Brand Button Text / Fill</td>
+                <td class="font-mono"><span class="color-chip" style="background:#0F5C4A;"></span>7.92:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#42C7A2;"></span>8.57:1</td>
+                <td><span class="badge badge--success">AAA</span></td>
+              </tr>
+              <tr>
+                <td>Accent Badge / Soft Tint</td>
+                <td class="font-mono"><span class="color-chip" style="background:#A23F1F;"></span>5.48:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#E88B68;"></span>5.29:1</td>
+                <td><span class="badge badge--success">AA</span></td>
+              </tr>
+              <tr>
+                <td>Brand Badge / Soft Tint</td>
+                <td class="font-mono"><span class="color-chip" style="background:#0F5C4A;"></span>6.81:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#42C7A2;"></span>6.20:1</td>
+                <td><span class="badge badge--success">AA</span></td>
+              </tr>
+              <tr>
+                <td>Warning Badge / Soft Tint</td>
+                <td class="font-mono"><span class="color-chip" style="background:#8C4E03;"></span>5.81:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#F2B65F;"></span>6.92:1</td>
+                <td><span class="badge badge--success">AA</span></td>
+              </tr>
+              <tr>
+                <td>Danger Badge / Soft Tint</td>
+                <td class="font-mono"><span class="color-chip" style="background:#9F2A2A;"></span>6.37:1</td>
+                <td class="font-mono"><span class="color-chip" style="background:#F28B8B;"></span>5.56:1</td>
+                <td><span class="badge badge--success">AA</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 06 Key Learnings -->
+      <section class="cs-chapter" id="learnings">
+        <span class="eyebrow">06 &middot; Reflection &amp; Next Steps</span>
+        <h2>What building this reinforced.</h2>
+        <p>
+          <strong>Constraint sharpens visual hierarchy:</strong> Skipping heavy frameworks forced every layout, animation, and ARIA pattern to be intentional. A single <code>tokens.css</code> file handles theming cleanly with minimal code.
+        </p>
+        <p>
+          <strong>If evolving this into a full product next:</strong> I would connect the interactive portal to a real backend for shareable client URLs, add an interactive Figma-to-JSON token exporter on the Design System page, and run usability sessions with 5 freelance designers to validate the proposal add-on interaction.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem;">
+          <a class="btn btn--primary" href="index.html">Explore Live Landing Page</a>
+          <a class="btn btn--secondary" href="design-system.html">Inspect Design System</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>Cairn UX Case Study &middot; Self-initiated portfolio project by Yashu Raghuvanshi.</span>
+        <span><a href="index.html">Landing</a> &nbsp;&middot;&nbsp; <a href="design-system.html">Design System</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
