@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Cairn</title>
+  <meta name="description" content="Interactive Design System for Cairn: semantic CSS color tokens, fluid typography scale, spacing grid, elevation, components, and a live WCAG 2.2 contrast checker.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('cairn-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html" aria-label="Cairn Home">
+        <img class="brand__mark" src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Cairn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#features">Product</a>
+        <a class="nav-link" href="index.html#pricing">Pricing</a>
+        <a class="nav-link" href="design-system.html" aria-current="page">Design System</a>
+        <a class="nav-link" href="case-study.html">Case Study</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="case-study.html">Read Case Study</a>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="index.html#pricing">Pricing</a>
+    <a class="nav-link" href="design-system.html" aria-current="page">Design System</a>
+    <a class="nav-link" href="case-study.html">Case Study</a>
+  </nav>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Living Documentation &middot; v1.0</span>
+        <h1>Tokens &amp; components built for <em>consistency.</em></h1>
+        <p class="page-hero__lead">
+          Toggle Light/Dark mode in the top bar to watch every CSS custom property adapt in real time. Click any color swatch to copy its variable token.
+        </p>
+      </div>
+    </section>
+
+    <div class="container ds-layout">
+      <aside class="ds-sidebar" aria-label="Design system sections">
+        <span class="ds-sidebar__title">Foundations</span>
+        <a href="#colors">Color Tokens</a>
+        <a href="#contrast">Contrast Checker</a>
+        <a href="#typography">Typography Scale</a>
+        <a href="#spacing">Spacing &amp; Grid</a>
+        <a href="#elevation">Elevation &amp; Radii</a>
+        <span class="ds-sidebar__title">Components</span>
+        <a href="#buttons">Buttons &amp; States</a>
+        <a href="#badges">Badges &amp; Status</a>
+        <a href="#forms">Form Controls</a>
+      </aside>
+
+      <div class="ds-content">
+        <!-- Color Tokens -->
+        <section class="ds-section" id="colors">
+          <h2>Color Tokens</h2>
+          <p class="ds-section__desc">Semantic CSS variables abstract intent from raw hex values, enabling instant Light &amp; Dark theming from a single stylesheet (<code>css/tokens.css</code>).</p>
+          <div class="swatch-grid" id="swatch-grid"></div>
+        </section>
+
+        <!-- Live WCAG Contrast Checker -->
+        <section class="ds-section" id="contrast">
+          <h2>Live WCAG Contrast Checker</h2>
+          <p class="ds-section__desc">Calculated client-side using the W3C relative luminance formula. Pick any foreground and background pair to verify AA/AAA compliance instantly.</p>
+
+          <div class="contrast-checker">
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="field">
+                <label class="field__label" for="fg-select">Foreground (Text)</label>
+                <select class="select" id="fg-select"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="bg-select">Background (Surface)</label>
+                <select class="select" id="bg-select"></select>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" id="swap-colors-btn" style="align-self: flex-start;">Swap foreground &amp; background</button>
+            </div>
+
+            <div class="contrast-preview" id="contrast-preview">
+              <div>
+                <div class="contrast-preview__sample">Quiet clarity in every pixel.</div>
+                <p style="font-size: 0.9rem; margin-top: 0.4rem;">The quick brown fox jumps over the lazy dog — 0123456789</p>
+              </div>
+              <div class="contrast-results">
+                <span class="contrast-ratio" id="contrast-ratio">14.2:1</span>
+                <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;" id="contrast-badges"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="ds-section" id="typography">
+          <h2>Typography Scale</h2>
+          <p class="ds-section__desc">Editorial pairing of <strong>Plus Jakarta Sans</strong> for UI legibility, <strong>Instrument Serif</strong> italic for warmth and brand character, and <strong>JetBrains Mono</strong> for tabular metrics and tokens.</p>
+
+          <div class="type-scale">
+            <div class="type-row">
+              <div class="type-row__meta">
+                <strong>Hero Display</strong>
+                <span>--text-hero</span>
+                <span>clamp(2.65rem..4.75rem) / 1.06</span>
+              </div>
+              <div style="font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em;">
+                Quiet <em class="font-serif" style="color: var(--color-brand); font-size: 1.1em;">clarity.</em>
+              </div>
+            </div>
+
+            <div class="type-row">
+              <div class="type-row__meta">
+                <strong>Section Heading</strong>
+                <span>--text-3xl</span>
+                <span>clamp(2rem..2.75rem) / 1.1</span>
+              </div>
+              <div style="font-size: var(--text-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em;">
+                Design built to last
+              </div>
+            </div>
+
+            <div class="type-row">
+              <div class="type-row__meta">
+                <strong>Card Title</strong>
+                <span>--text-xl</span>
+                <span>1.25rem (20px) / 1.25</span>
+              </div>
+              <div style="font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em;">
+                Zero-friction milestone approvals
+              </div>
+            </div>
+
+            <div class="type-row">
+              <div class="type-row__meta">
+                <strong>Body Default</strong>
+                <span>--text-base</span>
+                <span>1rem (16px) / 1.55</span>
+              </div>
+              <p style="color: var(--color-text-secondary); max-width: 56ch;">
+                Clear hierarchy reduces cognitive load so clients immediately understand what requires their attention and what comes next.
+              </p>
+            </div>
+
+            <div class="type-row">
+              <div class="type-row__meta">
+                <strong>Monospace Data</strong>
+                <span>--font-mono</span>
+                <span>tabular-nums &middot; 0.875rem</span>
+              </div>
+              <div class="font-mono" style="font-size: 0.95rem; font-weight: 600;">
+                #INV-0482 &nbsp;&middot;&nbsp; $2,800.00 &nbsp;&middot;&nbsp; 14.2:1 AAA
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spacing -->
+        <section class="ds-section" id="spacing">
+          <h2>Spacing Scale</h2>
+          <p class="ds-section__desc">Strict 4px baseline rhythm keeps padding, gaps, and section cadence harmonious across breakpoints.</p>
+          <div class="spacing-list">
+            <div class="spacing-row"><span>--space-1</span><span>4px</span><div class="spacing-bar" style="width: 4px;"></div></div>
+            <div class="spacing-row"><span>--space-2</span><span>8px</span><div class="spacing-bar" style="width: 8px;"></div></div>
+            <div class="spacing-row"><span>--space-3</span><span>12px</span><div class="spacing-bar" style="width: 12px;"></div></div>
+            <div class="spacing-row"><span>--space-4</span><span>16px</span><div class="spacing-bar" style="width: 16px;"></div></div>
+            <div class="spacing-row"><span>--space-6</span><span>24px</span><div class="spacing-bar" style="width: 24px;"></div></div>
+            <div class="spacing-row"><span>--space-8</span><span>32px</span><div class="spacing-bar" style="width: 32px;"></div></div>
+            <div class="spacing-row"><span>--space-12</span><span>48px</span><div class="spacing-bar" style="width: 48px;"></div></div>
+            <div class="spacing-row"><span>--space-16</span><span>64px</span><div class="spacing-bar" style="width: 64px;"></div></div>
+            <div class="spacing-row"><span>--space-24</span><span>96px</span><div class="spacing-bar" style="width: 96px;"></div></div>
+          </div>
+        </section>
+
+        <!-- Elevation -->
+        <section class="ds-section" id="elevation">
+          <h2>Elevation &amp; Shadows</h2>
+          <p class="ds-section__desc">Subtle warm-tinted shadows paired with 1px hairline borders define hierarchy without visual heaviness.</p>
+          <div class="elevation-grid">
+            <div class="elev-box" style="box-shadow: var(--shadow-xs);">--shadow-xs</div>
+            <div class="elev-box" style="box-shadow: var(--shadow-sm);">--shadow-sm</div>
+            <div class="elev-box" style="box-shadow: var(--shadow-md);">--shadow-md</div>
+            <div class="elev-box" style="box-shadow: var(--shadow-lg);">--shadow-lg</div>
+          </div>
+        </section>
+
+        <!-- Buttons -->
+        <section class="ds-section" id="buttons">
+          <h2>Buttons &amp; Interactive States</h2>
+          <p class="ds-section__desc">All buttons include active press feedback, crisp keyboard <code>:focus-visible</code> rings, and disabled/loading states.</p>
+          <div class="sandbox-row">
+            <button type="button" class="btn btn--primary">Primary Action</button>
+            <button type="button" class="btn btn--secondary">Secondary</button>
+            <button type="button" class="btn btn--ghost">Ghost Button</button>
+            <button type="button" class="btn btn--danger">Destructive</button>
+            <button type="button" class="btn btn--primary" id="demo-loading-btn">Click to test loading</button>
+            <button type="button" class="btn btn--secondary" disabled>Disabled</button>
+          </div>
+        </section>
+
+        <!-- Badges -->
+        <section class="ds-section" id="badges">
+          <h2>Badges &amp; Status Pills</h2>
+          <p class="ds-section__desc">High-contrast tinted backgrounds ensure status labels remain readable in both light and dark modes.</p>
+          <div class="sandbox-row">
+            <span class="badge badge--brand"><span class="pulse-dot" aria-hidden="true"></span>Active Portal</span>
+            <span class="badge badge--accent">Save 20%</span>
+            <span class="badge badge--success">Approved / Paid</span>
+            <span class="badge badge--warning">In Review</span>
+            <span class="badge badge--danger">Overdue</span>
+            <span class="badge badge--info">Draft</span>
+            <span class="badge badge--neutral">Neutral</span>
+          </div>
+        </section>
+
+        <!-- Forms -->
+        <section class="ds-section" id="forms">
+          <h2>Form Controls</h2>
+          <p class="ds-section__desc">Accessible labels, helper text, error styling, checkboxes, and keyboard-navigable switch toggles.</p>
+          <div class="sandbox-form-grid">
+            <div class="field">
+              <label class="field__label" for="ds-input">Project title</label>
+              <input class="input" id="ds-input" type="text" value="Northstar Coffee Rebrand">
+              <span class="field__hint">Visible inside the client portal header.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ds-error-input">Invalid email state</label>
+              <input class="input" id="ds-error-input" type="email" value="maya@" aria-invalid="true">
+              <span class="field__error">Please enter a valid email address.</span>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" checked>
+              <span>Send automated receipt after payment</span>
+            </label>
+            <label class="switch">
+              <input class="switch__input" type="checkbox" checked>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              <span>Enable email notifications</span>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>Cairn Design System &middot; Built with pure CSS Custom Properties &amp; Vanilla JS.</span>
+        <span><a href="index.html">Back to Landing</a> &nbsp;&middot;&nbsp; <a href="case-study.html">Read Case Study</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/design-system.js"></script>
+</body>
+</html>
