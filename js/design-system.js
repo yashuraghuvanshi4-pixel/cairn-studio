@@ -315,11 +315,27 @@
     setActive(sections[0].id);
   }
 
+  function initSnippetCopy() {
+    document.querySelectorAll('[data-copy-snippet]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.copySnippet);
+        if (!target) return;
+        const text = target.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            window.CairnToast?.('Component HTML copied.');
+          });
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     renderSwatches();
     initContrastChecker();
     initTokenExporter();
     initScrollSpy();
+    initSnippetCopy();
     initLoadingDemo();
   });
 })();
