@@ -1,0 +1,17 @@
+{
+  "name": "Cairn — Studio Client Portals & Design System",
+  "short_name": "Cairn",
+  "description": "Calm client portals, interactive proposals, living Design System, and WCAG 2.2 AA UX case study.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#0F5C4A",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yashuraghuvanshi4-pixel.github.io/cairn-studio/sitemap.xml
