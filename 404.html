@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — Cairn</title>
+  <meta name="description" content="The page you were looking for could not be found on Cairn.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('cairn-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html" aria-label="Cairn Home">
+        <img class="brand__mark" src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Cairn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#features">Product</a>
+        <a class="nav-link" href="index.html#pricing">Pricing</a>
+        <a class="nav-link" href="design-system.html">Design System</a>
+        <a class="nav-link" href="case-study.html">Case Study</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="error-page">
+    <div class="container container--narrow error-page__inner">
+      <span class="badge badge--neutral">Error 404</span>
+      <div class="error-code" aria-hidden="true">4<em>0</em>4</div>
+      <h1 class="section-heading">Looks like this trail <em>wandered off.</em></h1>
+      <p class="section-lead" style="margin-inline: auto;">
+        The link you opened doesn&rsquo;t exist or may have moved. Head back to the main workspace, explore the Design System, or read the Case Study.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="index.html">Return Home</a>
+        <a class="btn btn--secondary btn--lg" href="design-system.html">Open Design System</a>
+        <a class="btn btn--ghost btn--lg" href="case-study.html">Read Case Study</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 Cairn &middot; Portfolio showcase by Yashu Raghuvanshi.</span>
+        <span><a href="https://github.com/yashuraghuvanshi4-pixel/cairn-studio" target="_blank" rel="noopener noreferrer">Source on GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1329,6 +1329,142 @@
   margin-right: 6px;
 }
 
+/* --------------------------------------------------------------------------
+   5. CUSTOM 404 PAGE, PORTAL COMMENTS & TOKEN EXPORTER
+   -------------------------------------------------------------------------- */
+.error-page {
+  min-height: calc(100vh - var(--header-height) - 110px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  background: radial-gradient(ellipse 65% 50% at 50% 10%, var(--color-brand-soft), transparent 72%);
+}
+
+.error-page__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.error-code {
+  font-size: clamp(5rem, 3rem + 8vw, 9rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--color-text);
+}
+
+.error-code em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-brand);
+}
+
+/* Portal Feedback Thread */
+.comment-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.comment-bubble {
+  padding: 0.55rem 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.comment-bubble strong {
+  color: var(--color-text);
+  margin-right: 0.35rem;
+}
+
+.comment-composer {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.comment-composer .input {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.8125rem;
+}
+
+/* Design System Active Scrollspy Link */
+.ds-sidebar a.is-active {
+  color: var(--color-brand);
+  font-weight: 600;
+  background: var(--color-brand-soft);
+  border-left-color: var(--color-brand);
+}
+
+/* Token Exporter & Code Snippets */
+.exporter-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.exporter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.exporter-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.code-block {
+  margin: 0;
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-surface);
+  overflow-x: auto;
+  max-height: 320px;
+}
+
+.snippet-card {
+  margin-top: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.snippet-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.65rem var(--space-4);
+  background: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
 /* Responsive Adjustments */
 @media (max-width: 980px) {
   .portal-grid,
