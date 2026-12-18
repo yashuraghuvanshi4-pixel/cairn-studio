@@ -123,9 +123,9 @@
     const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
     const urlEl = document.getElementById('mockup-url');
     const urls = {
-      'tab-portal': 'app.cairn.studio/northstar',
-      'tab-proposal': 'app.cairn.studio/northstar/proposal-v2',
-      'tab-invoice': 'app.cairn.studio/northstar/inv-0482'
+      'tab-portal': 'app.cairn.studio/filter-and-bean',
+      'tab-proposal': 'app.cairn.studio/filter-and-bean/proposal-v2',
+      'tab-invoice': 'app.cairn.studio/filter-and-bean/inv-0482'
     };
 
     function activateTab(tab, moveFocus) {
